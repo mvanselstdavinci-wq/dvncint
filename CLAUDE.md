@@ -34,5 +34,5 @@ Interne tool om per Davinci-collega vaardigheden, ervaring en beschikbaarheid va
 ## Commando's
 
 - `npm run dev` — app lokaal
-- `npm run db:reset` — database leeg en opnieuw seeden
+- `npm run db:reset` — database leeg en opnieuw seeden. Zonder `DATABASE_URL` draait de database lokaal via PGlite in `.data/pglite`; stop dan eerst de dev-server (één proces tegelijk).
 - `npm test` — tests

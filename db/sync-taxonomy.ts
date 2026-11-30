@@ -48,8 +48,8 @@ export async function syncTaxonomy(db: Db, taxonomy: Taxonomy = defaultTaxonomy)
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const { db, client } = await import("./client");
+  const { db, closeDb } = await import("./client");
   await syncTaxonomy(db);
-  await client.end();
+  await closeDb();
   console.log("Taxonomy synced.");
 }

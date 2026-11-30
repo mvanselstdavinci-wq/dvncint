@@ -1,19 +1,15 @@
-import { PGlite } from "@electric-sql/pglite";
 import { eq } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/pglite";
-import { migrate } from "drizzle-orm/pglite/migrator";
 import { beforeEach, describe, expect, it } from "vitest";
+import type { Db } from "../../db/client";
 import * as schema from "../../db/schema";
 import { syncTaxonomy } from "../../db/sync-taxonomy";
 import { specializationsSchema, taxonomy } from "../../db/taxonomy";
+import { createTestDb } from "../helpers/db";
 
-type Db = ReturnType<typeof drizzle<typeof schema>>;
 let db: Db;
 
 beforeEach(async () => {
-  db = drizzle(new PGlite(), { schema, casing: "snake_case" });
-  await migrate(db, { migrationsFolder: "db/migrations" });
-  await syncTaxonomy(db);
+  db = await createTestDb();
 });
 
 function isoDate(offsetDays: number) {

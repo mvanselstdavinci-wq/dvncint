@@ -17,6 +17,7 @@ import {
   unique,
   uuid,
 } from "drizzle-orm/pg-core";
+import { ENGAGEMENT_TYPES, EXPORT_FORMATS, JOB_LEVELS, TEAMS, TRAINING_TYPES } from "./constants";
 
 // Schema follows SPEC.md chapter 4. Table and column names are English; the
 // Dutch SPEC name is noted where it differs.
@@ -25,21 +26,11 @@ import {
 // Enums
 // ---------------------------------------------------------------------------
 
-export const jobLevel = pgEnum("job_level", [
-  "Junior Consultant",
-  "Senior Consultant",
-  "Managing Consultant",
-  "Principal Consultant",
-  "Director",
-  "Extern",
-]);
-
-// Same spelling as domeinkennis.items[].teams in data/taxonomie.json.
-export const team = pgEnum("team", ["ECH", "Hypotheken", "KNB Beheer", "KNB Projecten", "Discovery"]);
-
-export const engagementType = pgEnum("engagement_type", ["uitvoerend", "adviserend"]);
-export const trainingType = pgEnum("training_type", ["certificering", "cursus"]);
-export const exportFormat = pgEnum("export_format", ["docx", "pdf", "pptx"]);
+export const jobLevel = pgEnum("job_level", JOB_LEVELS);
+export const team = pgEnum("team", TEAMS);
+export const engagementType = pgEnum("engagement_type", ENGAGEMENT_TYPES);
+export const trainingType = pgEnum("training_type", TRAINING_TYPES);
+export const exportFormat = pgEnum("export_format", EXPORT_FORMATS);
 
 // ---------------------------------------------------------------------------
 // Taxonomy lookup tables, filled from data/taxonomie.json by db/sync-taxonomy.ts.

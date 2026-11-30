@@ -1,11 +1,17 @@
+import { rmSync } from "node:fs";
 import { sql } from "drizzle-orm";
 import { readMigrationFiles } from "drizzle-orm/migrator";
-import { closeDb, db } from "./client";
-import { seed } from "./seed";
-import { syncTaxonomy } from "./sync-taxonomy";
+import { PGLITE_DIR } from "./constants";
 
 // Drops everything, re-applies migrations, syncs the taxonomy and seeds test data.
-// With PGlite the dev server must be stopped first (one process at a time).
+// With PGlite the data directory is recreated from scratch; stop the dev server first.
+if (!process.env.DATABASE_URL) rmSync(PGLITE_DIR, { recursive: true, force: true });
+
+// Imported after the cleanup: connecting starts as soon as the client module loads.
+const { closeDb, db } = await import("./client");
+const { seed } = await import("./seed");
+const { syncTaxonomy } = await import("./sync-taxonomy");
+
 await db.execute(sql`drop schema if exists public cascade`);
 await db.execute(sql`drop schema if exists drizzle cascade`);
 await db.execute(sql`create schema public`);

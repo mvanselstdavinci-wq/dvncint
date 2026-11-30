@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
 import { z } from "zod";
+import rawTaxonomy from "../data/taxonomie.json";
 
 // data/taxonomie.json is the source of truth for competencies, skills and domains.
 // This module validates it on load and exposes typed lookups for app-level validation.
@@ -45,12 +45,9 @@ export function parseTaxonomy(raw: unknown): Taxonomy {
   return taxonomy;
 }
 
-export const taxonomy = parseTaxonomy(
-  JSON.parse(readFileSync(new URL("../data/taxonomie.json", import.meta.url), "utf8")),
-);
+export const taxonomy = parseTaxonomy(rawTaxonomy);
 
-// Domain id that requires a free-text note (see "toelichting" in the taxonomy).
-export const OTHER_DOMAIN_ID = "overig";
+export { OTHER_DOMAIN_ID } from "./constants";
 
 export function allowedSpecializations(skillId: string): readonly string[] {
   const skill = taxonomy.vakvaardigheden.items.find((s) => s.id === skillId);

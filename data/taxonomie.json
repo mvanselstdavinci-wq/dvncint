@@ -1,0 +1,285 @@
+{
+  "versie": "0.1-concept",
+  "datum": "2026-11-30",
+  "toelichting": "Drie lagen. Functiehuis = gedrag (Yellowtail-breed, beoordeeld door teamlead). Vakvaardigheden = vak (Davinci-breed, gevalideerd door coach). Domeinkennis = klant- en sectorkennis.",
+  "bronnen": [
+    "Confluence DaO: Organisatiemodel (competenties)",
+    "Confluence DaO: Vaardigheden (coaches)",
+    "Confluence DaO: Medewerkersoverzicht (tags)",
+    "Confluence DaO: Klantdomeinen"
+  ],
+  "functiehuis": {
+    "schaal": {
+      "1": "In ontwikkeling: past het toe met begeleiding",
+      "2": "Basis: past het zelfstandig toe in bekende situaties",
+      "3": "Goed: past het zelfstandig toe, ook in nieuwe situaties",
+      "4": "Sterk: is er een voorbeeld in, ook in complexe situaties",
+      "5": "Uitstekend: ontwikkelt dit bij anderen en is er in de organisatie op aanspreekbaar"
+    },
+    "schaal_status": "CONCEPT - Organisatiemodel noemt schaal 1-5 zonder omschrijving; afstemmen met functiehuis Yellowtail",
+    "items": [
+      {
+        "id": "analytisch-vermogen",
+        "naam": "Analytisch vermogen",
+        "omschrijving": "Informatie doorgronden, verbanden leggen en tot onderbouwde conclusies komen."
+      },
+      {
+        "id": "probleemoplossend-vermogen",
+        "naam": "Probleemoplossend vermogen",
+        "omschrijving": "Effectieve en duurzame oplossingen ontwikkelen voor complexe vraagstukken."
+      },
+      {
+        "id": "communicatieve-vaardigheid",
+        "naam": "Communicatieve vaardigheid",
+        "omschrijving": "Informatie helder overbrengen, goed luisteren en de boodschap afstemmen op de doelgroep."
+      },
+      {
+        "id": "samenwerkingsvermogen",
+        "naam": "Samenwerkingsvermogen",
+        "omschrijving": "Effectief samenwerken en bijdragen aan gezamenlijke resultaten."
+      },
+      {
+        "id": "klantgerichtheid",
+        "naam": "Klantgerichtheid",
+        "omschrijving": "Behoeften van klanten herkennen en hier proactief op inspelen."
+      },
+      {
+        "id": "adviesvaardigheid",
+        "naam": "Adviesvaardigheid",
+        "omschrijving": "Klanten en collega's voorzien van onderbouwde en passende adviezen."
+      },
+      {
+        "id": "ondernemerschap",
+        "naam": "Ondernemerschap",
+        "omschrijving": "Kansen herkennen, initiatief nemen en waarde creëren voor de organisatie en de klant."
+      },
+      {
+        "id": "resultaatgerichtheid",
+        "naam": "Resultaatgerichtheid",
+        "omschrijving": "Gericht werken aan afgesproken doelen en verantwoordelijkheid nemen voor het resultaat."
+      },
+      {
+        "id": "organisatievermogen",
+        "naam": "Organisatievermogen",
+        "omschrijving": "Werk, mensen en middelen effectief plannen, structureren en coördineren."
+      },
+      {
+        "id": "leiderschap",
+        "naam": "Leiderschap",
+        "omschrijving": "Richting geven, inspireren en anderen helpen succesvol te zijn."
+      },
+      {
+        "id": "beinvloedingskracht",
+        "naam": "Beïnvloedingskracht",
+        "omschrijving": "Anderen overtuigen, draagvlak creëren en effectief omgaan met uiteenlopende belangen."
+      },
+      {
+        "id": "relatiebeheer",
+        "naam": "Relatiebeheer",
+        "omschrijving": "Duurzame relaties opbouwen, onderhouden en versterken."
+      },
+      {
+        "id": "vakinhoudelijke-deskundigheid",
+        "naam": "Vakinhoudelijke deskundigheid",
+        "omschrijving": "Specialistische kennis ontwikkelen, toepassen en onderhouden."
+      },
+      {
+        "id": "kennisdeling",
+        "naam": "Kennisdeling",
+        "omschrijving": "Kennis actief ontwikkelen, delen en overdragen aan anderen."
+      },
+      {
+        "id": "innovatievermogen",
+        "naam": "Innovatievermogen",
+        "omschrijving": "Nieuwe ideeën ontwikkelen en succesvol toepassen in de praktijk."
+      },
+      {
+        "id": "strategisch-inzicht",
+        "naam": "Strategisch inzicht",
+        "omschrijving": "Lange termijnontwikkelingen overzien en vertalen naar richting en keuzes."
+      },
+      {
+        "id": "commercieel-inzicht",
+        "naam": "Commercieel inzicht",
+        "omschrijving": "Kansen herkennen en omzetten in duurzame klantwaarde en omzet."
+      },
+      {
+        "id": "organisatiesensitiviteit",
+        "naam": "Organisatiesensitiviteit",
+        "omschrijving": "Inzicht hebben in belangen, verhoudingen en besluitvorming binnen organisaties."
+      },
+      {
+        "id": "coachend-vermogen",
+        "naam": "Coachend vermogen",
+        "omschrijving": "Anderen begeleiden in hun ontwikkeling en prestaties."
+      }
+    ]
+  },
+  "vakvaardigheden": {
+    "schaal": {
+      "1": "Basis: kent de begrippen, werkt mee onder begeleiding",
+      "2": "Zelfstandig: voert het werk zelfstandig uit",
+      "3": "Senior: neemt de leiding over dit onderdeel, ook bij complexe opdrachten",
+      "4": "Expert: wordt intern en extern gevraagd, kan coachen"
+    },
+    "items": [
+      {
+        "id": "project-programmamanagement",
+        "naam": "Project- en programmamanagement",
+        "coach": "Jos Smit",
+        "omschrijving": "Projecten en programma's plannen, aansturen en opleveren, inclusief PMO en verandermanagement.",
+        "specialisaties": [
+          "PMO",
+          "Programmamanagement",
+          "Changemanagement",
+          "PRINCE2",
+          "Agile / Scrum",
+          "Kwartiermaken"
+        ],
+        "vervangt_tags": [
+          "Projectmanagement",
+          "PMO"
+        ]
+      },
+      {
+        "id": "business-analyse-productownership",
+        "naam": "Business analyse en productownership",
+        "coach": "Sten van Ooik",
+        "omschrijving": "Processen en ketens analyseren, eisen opstellen en een product of standaard sturen als product owner.",
+        "specialisaties": [
+          "Procesmodellering (BPMN)",
+          "Requirements",
+          "Ketenanalyse",
+          "Product owner",
+          "Procesoptimalisatie",
+          "Impactanalyse"
+        ],
+        "vervangt_tags": [
+          "Ketendenken & proces"
+        ]
+      },
+      {
+        "id": "functioneel-beheer-acceptatie",
+        "naam": "Functioneel beheer en acceptatie",
+        "coach": "Maykel van Londen",
+        "omschrijving": "Applicaties en standaarden in beheer houden, wijzigingen begeleiden en opleveringen testen en accepteren.",
+        "specialisaties": [
+          "Functioneel beheer",
+          "Functionele acceptatietesten",
+          "Certificering",
+          "Releasemanagement"
+        ],
+        "vervangt_tags": []
+      },
+      {
+        "id": "data-ai-architectuur",
+        "naam": "Data, AI en architectuur",
+        "coach": "Damir Hubanic",
+        "omschrijving": "Informatie- en IT-architectuur, datamodellen, datadeling en de inzet van AI en digitale technologie.",
+        "specialisaties": [
+          "IT-architectuur",
+          "Datamodellering",
+          "Datadelen",
+          "Berichtstandaarden",
+          "AI-toepassingen",
+          "Informatiebeveiliging"
+        ],
+        "vervangt_tags": [
+          "Data & informatie",
+          "Digital & Tech"
+        ]
+      },
+      {
+        "id": "innovatie",
+        "naam": "Innovatie",
+        "coach": "Leon Roseleur",
+        "omschrijving": "Nieuwe proposities en oplossingen verkennen, valideren en naar de praktijk brengen.",
+        "specialisaties": [
+          "Propositieontwikkeling",
+          "Design thinking",
+          "Verkenning en validatie",
+          "Business case"
+        ],
+        "vervangt_tags": [
+          "Verander & innovatie"
+        ]
+      },
+      {
+        "id": "afsprakenstelsels-ketensamenwerking",
+        "naam": "Afsprakenstelsels en ketensamenwerking",
+        "coach": null,
+        "status": "VOORSTEL - nog geen coach; check met coaches",
+        "omschrijving": "Sectorinitiatieven en afsprakenstelsels opzetten: governance, juridische en organisatorische afspraken tussen ketenpartijen.",
+        "specialisaties": [
+          "Governance",
+          "Afsprakenstelsel ontwikkeling",
+          "Governance, risk & compliance",
+          "Stakeholderregie in de keten"
+        ],
+        "vervangt_tags": []
+      }
+    ]
+  },
+  "domeinkennis": {
+    "schaal": {
+      "1": "Kent de context",
+      "2": "Heeft er gewerkt en kent de partijen en processen",
+      "3": "Gezaghebbend: wordt door de klant als kenner gezien"
+    },
+    "items": [
+      {
+        "id": "hypotheken",
+        "naam": "Hypotheken",
+        "omschrijving": "Hypotheekketen: HDN-standaard en -platform, sectorinitiatieven zoals HypoPass, Wft-context.",
+        "teams": [
+          "Hypotheken"
+        ]
+      },
+      {
+        "id": "notariaat",
+        "naam": "Notariaat",
+        "omschrijving": "KNB: innovatie, projecten en functioneel beheer, waaronder NotarisNet en PEC.",
+        "teams": [
+          "KNB Beheer",
+          "KNB Projecten"
+        ]
+      },
+      {
+        "id": "ech",
+        "naam": "Berichtenuitwisseling notariaat en financiers (ECH)",
+        "omschrijving": "Stichting ECH: beheer, productrollen, SOC2.",
+        "teams": [
+          "ECH"
+        ]
+      },
+      {
+        "id": "vastgoed",
+        "naam": "Vastgoed en woondomein",
+        "omschrijving": "Zorgeloos Vastgoed: afsprakenstelsel, taxonomie, datadeling.",
+        "teams": [
+          "Discovery"
+        ]
+      },
+      {
+        "id": "overig",
+        "naam": "Overig (nieuw domein)",
+        "omschrijving": "Voor nieuwe domeinen uit Discovery; vrije naam in het veld 'toelichting'.",
+        "teams": [
+          "Discovery"
+        ]
+      }
+    ]
+  },
+  "oude_tags_mapping": {
+    "toelichting": "Hoe de tags uit het Confluence-Medewerkersoverzicht overgaan, voor de import in de MVP.",
+    "Projectmanagement": "vakvaardigheden/project-programmamanagement",
+    "PMO": "vakvaardigheden/project-programmamanagement (specialisatie PMO)",
+    "Ketendenken & proces": "vakvaardigheden/business-analyse-productownership",
+    "Data & informatie": "vakvaardigheden/data-ai-architectuur",
+    "Digital & Tech": "vakvaardigheden/data-ai-architectuur",
+    "Verander & innovatie": "vakvaardigheden/innovatie",
+    "Hypotheek- & marktkennis": "domeinkennis/hypotheken",
+    "Consultancy": "functiehuis/adviesvaardigheid (geen vakvaardigheid)",
+    "Stakeholder": "functiehuis/beinvloedingskracht of relatiebeheer (geen vakvaardigheid)"
+  }
+}

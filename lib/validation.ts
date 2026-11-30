@@ -123,12 +123,13 @@ export const trainingSchema = z.object({
 
 export const softwareSkillSchema = z.object({ name: requiredText });
 
-export const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
+// JPG and PNG only: WebP is not reliably supported in Word and PowerPoint.
+export const PHOTO_TYPES = ["image/jpeg", "image/png"] as const;
 export const photoSchema = z
   .instanceof(File, { message: "Kies een bestand" })
   .refine((f) => f.size > 0, "Kies een bestand")
   .refine((f) => f.size <= 2 * 1024 * 1024, "Maximaal 2 MB")
-  .refine((f) => (PHOTO_TYPES as readonly string[]).includes(f.type), "Alleen JPG, PNG of WebP");
+  .refine((f) => (PHOTO_TYPES as readonly string[]).includes(f.type), "Alleen JPG of PNG");
 
 /** Converts FormData to a plain object; keys in arrayKeys always become arrays. Prefixed keys become nested objects. */
 export function formDataToObject(form: FormData, arrayKeys: string[] = []) {

@@ -30,7 +30,7 @@ export function PhotoForm({
           <input
             type="file"
             name="photo"
-            accept="image/jpeg,image/png,image/webp"
+            accept="image/jpeg,image/png"
             className="sr-only"
             disabled={pending}
             onChange={() => formRef.current?.requestSubmit()}

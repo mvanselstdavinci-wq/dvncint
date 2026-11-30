@@ -16,8 +16,9 @@ Interne tool om per Davinci-collega vaardigheden, ervaring en beschikbaarheid va
 
 - Next.js (App Router), TypeScript, Tailwind + shadcn/ui
 - Postgres (lokaal via Docker of Supabase) met Drizzle ORM
-- Word-export: docxtemplater op `templates/cv.docx`; PDF via LibreOffice (headless)
-- PowerPoint-export: pptxgenjs, layout nagebouwd volgens `templates/cv-slide.md`
+- Word-export: `templates/cv.dotx` (Davinci template CV 1.0) wordt ingevuld met JSZip + xmldom (`lib/export/word.ts`). Het format blijft ongewijzigd; alleen placeholdertekst wordt vervangen. PDF volgt later.
+- PowerPoint-export: `templates/cv-deck.pptx` (CV-deck v2, opgeschoond); de lege CV-slide wordt per profiel gekloond en gevuld (`lib/export/pptx.ts`).
+- Templates in de repo maak je met `npx tsx scripts/make-templates.ts` uit de originelen in de projectroot. De originelen staan in `.gitignore`: het CV-deck bevat echte CV's.
 - Tests: Vitest; snapshot-tests op de gegenereerde exports
 
 ## Structuur
@@ -26,9 +27,9 @@ Interne tool om per Davinci-collega vaardigheden, ervaring en beschikbaarheid va
 /data/taxonomie.json   taxonomie (leidend)
 /db/schema.ts          Drizzle-schema volgens SPEC.md hoofdstuk 4
 /db/seed.ts            20 fictieve collega's, deterministisch
-/templates/            CV-templates (zonder echte data)
-/app/                  pagina's: profielen, zoeken, export
-/lib/export/           word.ts, pptx.ts
+/templates/            CV-templates (zonder echte data, gegenereerd door scripts/make-templates.ts)
+/app/                  pagina's: profielen, zoeken; /app/export: downloads
+/lib/export/           word.ts, pptx.ts, cv-data.ts (wat er op een CV komt), ooxml.ts
 ```
 
 ## Commando's

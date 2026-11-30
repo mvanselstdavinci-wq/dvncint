@@ -1,6 +1,7 @@
 import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
 import Link from "next/link";
 import { FreeHours } from "@/components/profile/free-hours";
+import { DeckDialog } from "@/components/search/deck-dialog";
 import { SearchForm } from "@/components/search/search-form";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -57,9 +58,12 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           richting: params.richting,
         }}
       />
-      <p className="text-muted-foreground text-sm">
-        {results.length === 1 ? "1 medewerker gevonden" : `${results.length} medewerkers gevonden`}
-      </p>
+      <div className="flex items-center justify-between">
+        <p className="text-muted-foreground text-sm">
+          {results.length === 1 ? "1 medewerker gevonden" : `${results.length} medewerkers gevonden`}
+        </p>
+        <DeckDialog key={results.map((r) => r.id).join()} people={results.map((r) => ({ id: r.id, name: r.name }))} />
+      </div>
       <div className="bg-background rounded-lg border">
         <Table>
           <TableHeader>

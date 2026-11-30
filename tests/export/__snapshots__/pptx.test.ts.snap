@@ -1,0 +1,42 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`powerpoint export > matches the snapshot 1`] = `
+[
+  {
+    "hasPhoto": false,
+    "layout": "slideLayout3.xml",
+    "placeholders": {
+      "15": [
+        "Charlotte is managing consultant in team KNB Beheer en werkt vooral aan afsprakenstelsels en ketensamenwerking en functioneel beheer en acceptatie. Charlotte brengt partijen in de keten bij elkaar en zorgt dat afspraken ook in de praktijk werken.",
+      ],
+      "16": [
+        "Afsprakenstelsels en ketensamenwerking (Governance, Afsprakenstelsel ontwikkeling)",
+        "Functioneel beheer en acceptatie",
+        "Business analyse en productownership (Requirements)",
+      ],
+      "18": [
+        "Releasemanager @ Groep van financiers (jul 2026 - Heden)",
+        "Releasemanager @ Assurance-dienstverlener (aug 2025 - jul 2026)",
+        "Business analist @ Energiecollectief Horizon (sep 2024 - aug 2025)",
+        "Governance-adviseur @ Assurance-dienstverlener (nov 2023 - jul 2024)",
+        "Functioneel beheerder @ Stichting Aktewerk (jul 2022 - sep 2023)",
+      ],
+      "20": [
+        "Charlotte Kuipers",
+      ],
+      "21": [
+        "Governance-adviseur",
+      ],
+      "24": [
+        "charlotte.kuipers@voorbeeld.nl",
+      ],
+      "25": [
+        "ITIL 4 Foundation",
+        "BPMN-procesmodellering",
+        "Adviesvaardigheden",
+        "Design thinking",
+      ],
+    },
+  },
+]
+`;

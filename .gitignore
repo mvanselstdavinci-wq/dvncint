@@ -8,3 +8,7 @@ next-env.d.ts
 .data/
 public/uploads/
 AGENTS.md
+
+# Original templates (the CV deck contains real CVs; never commit)
+/20250412 TEMPLATE CV - Davinci v2.pptx
+/Davinci template CV - Versie 1.0.dotx

@@ -2,6 +2,7 @@ import { ArrowLeftIcon, PencilIcon, PlusIcon } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DeleteButton } from "@/components/profile/delete-button";
+import { ExportDialog } from "@/components/profile/export-dialog";
 import { FormDialog } from "@/components/profile/form-dialog";
 import {
   AssignmentFields,
@@ -157,6 +158,15 @@ function HeaderCard({ profile }: { profile: Profile }) {
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
+            <ExportDialog
+              employeeId={profile.id}
+              assignments={profile.assignments.map((a) => ({
+                id: a.id,
+                label: `${a.role} @ ${a.project.showClientName ? a.project.client : a.project.anonymousDescription}`,
+                period: formatPeriod(a.startDate, a.endDate),
+                onCv: a.onCv,
+              }))}
+            />
             <FormDialog
               title="Gegevens bewerken"
               action={updateBasicsAction.bind(null, profile.id)}

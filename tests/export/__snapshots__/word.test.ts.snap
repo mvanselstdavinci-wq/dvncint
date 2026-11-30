@@ -1,0 +1,164 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`word export > matches the snapshot 1`] = `
+[
+  {
+    "page": 0,
+    "texts": [
+      "Anouk Verbeek",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [
+      "Innovatieadviseur",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [
+      "Opstellen van requirements en afstemmen met leveranciers.
+Project binnen planning opgeleverd.",
+      "Adviseur ketensamenwerking @ Ketenstichting Berichtenverkeer",
+      "feb 2025 - jan 2026",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [
+      "Uitwerken van governance en afspraken tussen ketenpartijen.
+Doorlooptijd van het proces aanzienlijk verkort.",
+      "Informatiearchitect @ Energiecollectief Horizon",
+      "feb 2026 - jul 2026",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [
+      "Analyseren van de huidige processen en uitwerken van de gewenste situatie.
+Afsprakenstelsel vastgesteld door het bestuur.",
+      "Informatiearchitect @ Assurance-dienstverlener",
+      "sep 2026 - Heden",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [
+      "Werkervaring",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [
+      "Anouk is junior consultant in team ECH en werkt vooral aan innovatie en afsprakenstelsels en ketensamenwerking. Anouk brengt partijen in de keten bij elkaar en zorgt dat afspraken ook in de praktijk werken.",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [
+      "Effectief",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [
+      "Ondernemend",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [
+      "Verbindend",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [
+      "Innovatief",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [
+      "Duurzaam",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [
+      "Competenties",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [
+      "Persoonlijke gegevens",
+      "28-10-1990
+Amersfoort
+anouk.verbeek@voorbeeld.nl
+06 0000 0001",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [
+      "Software skills",
+      "Enterprise Architect
+MS Project
+SQL
+Visio",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [
+      "",
+    ],
+  },
+  {
+    "page": 0,
+    "texts": [],
+  },
+  {
+    "page": 1,
+    "texts": [
+      "",
+      "Notarieel recht (LLM) @ Universiteit van Westland",
+      "2018 - 2020",
+    ],
+  },
+  {
+    "page": 1,
+    "texts": [
+      "Analyseren van de huidige processen en uitwerken van de gewenste situatie.
+Project binnen planning opgeleverd.",
+      "Informatiearchitect @ Energiecollectief Horizon",
+      "apr 2023 - jun 2024",
+    ],
+  },
+  {
+    "page": 1,
+    "texts": [
+      "Trainingen & cursussen",
+      "2026Design thinking
+2024BPMN-procesmodellering
+2021ITIL 4 Foundation
+2015Adviesvaardigheden",
+    ],
+  },
+  {
+    "page": 1,
+    "texts": [],
+  },
+  {
+    "page": 1,
+    "texts": [],
+  },
+  {
+    "page": 1,
+    "texts": [
+      "Opleidingen",
+    ],
+  },
+]
+`;

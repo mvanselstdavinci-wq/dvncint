@@ -85,7 +85,7 @@ export async function deleteEmployeeAction(employeeId: string) {
 
 export async function uploadPhotoAction(employeeId: string, _prev: ActionState, form: FormData) {
   const state = await run(photoSchema, form.get("photo"), async (file) => {
-    const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[file.type];
+    const ext = { "image/jpeg": "jpg", "image/png": "png" }[file.type];
     const fileName = `${employeeId}-${Date.now()}.${ext}`;
     await mkdir(PHOTO_DIR, { recursive: true });
     await writeFile(path.join(PHOTO_DIR, fileName), Buffer.from(await file.arrayBuffer()));

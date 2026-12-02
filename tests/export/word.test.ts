@@ -4,19 +4,19 @@ import { buildSeedData } from "@/db/seed";
 import { NS, Package, elements } from "@/lib/export/ooxml";
 import { MAX_SOFTWARE, extractWordText, renderWordCv } from "@/lib/export/word";
 import { createTestDb } from "../helpers/db";
-import { NOW, PLACEHOLDER_TEXTS, cvFor } from "./helpers";
+import { NOW, PLACEHOLDER_TEXTS, WORD_TEMPLATE, cvFor } from "./helpers";
 
 let db: Db;
 beforeAll(async () => {
   db = await createTestDb({ seed: true });
 });
 
-const allText = async (buffer: Buffer) => (await extractWordText(buffer)).flatMap((s) => s.texts).join("\n");
+const allText = async (buffer: Uint8Array) => (await extractWordText(buffer)).flatMap((s) => s.texts).join("\n");
 
 describe("word export", () => {
   it("fills the template without leaving placeholder text", async () => {
     const data = await cvFor(db, 0);
-    const { buffer, pages } = await renderWordCv(data, { now: NOW });
+    const { buffer, pages } = await renderWordCv(data, { now: NOW, template: WORD_TEMPLATE });
     const text = await allText(buffer);
     for (const placeholder of PLACEHOLDER_TEXTS) expect(text).not.toContain(placeholder);
     expect(text).toContain(data.name);
@@ -25,12 +25,12 @@ describe("word export", () => {
   });
 
   it("matches the snapshot", async () => {
-    const { buffer } = await renderWordCv(await cvFor(db, 0, { personalData: true }), { now: NOW });
+    const { buffer } = await renderWordCv(await cvFor(db, 0, { personalData: true }), { now: NOW, template: WORD_TEMPLATE });
     expect(await extractWordText(buffer)).toMatchSnapshot();
   });
 
   it("keeps the competencies block as in the template", async () => {
-    const text = await allText((await renderWordCv(await cvFor(db, 1), { now: NOW })).buffer);
+    const text = await allText((await renderWordCv(await cvFor(db, 1), { now: NOW, template: WORD_TEMPLATE })).buffer);
     for (const value of ["Effectief", "Ondernemend", "Verbindend", "Innovatief", "Duurzaam", "Competenties"]) {
       expect(text).toContain(value);
     }
@@ -40,7 +40,7 @@ describe("word export", () => {
     const hidden = buildSeedData().projects.filter((p) => !p.showClientName);
     let checked = 0;
     for (let i = 0; i < 20; i++) {
-      const text = await allText((await renderWordCv(await cvFor(db, i), { now: NOW })).buffer);
+      const text = await allText((await renderWordCv(await cvFor(db, i), { now: NOW, template: WORD_TEMPLATE })).buffer);
       for (const project of hidden) {
         expect(text).not.toContain(project.client);
         if (text.includes(`@ ${project.anonymousDescription}`)) checked++;
@@ -52,8 +52,8 @@ describe("word export", () => {
   it("leaves out personal data unless asked", async () => {
     const off = await cvFor(db, 0);
     const on = await cvFor(db, 0, { personalData: true });
-    const offText = await allText((await renderWordCv(off, { now: NOW })).buffer);
-    const onText = await allText((await renderWordCv(on, { now: NOW })).buffer);
+    const offText = await allText((await renderWordCv(off, { now: NOW, template: WORD_TEMPLATE })).buffer);
+    const onText = await allText((await renderWordCv(on, { now: NOW, template: WORD_TEMPLATE })).buffer);
     expect(offText).not.toContain("Persoonlijke gegevens");
     expect(offText).not.toContain(on.personal!.phone!);
     expect(offText).not.toContain(on.personal!.city!);
@@ -67,7 +67,7 @@ describe("word export", () => {
     const existing = data.assignments.length;
     while (data.assignments.length < 8) data.assignments.push({ ...data.assignments[0], role: `Rol ${data.assignments.length + 1}` });
     while (data.education.length < 3) data.education.push({ ...data.education[0], title: `Opleiding ${data.education.length + 1}` });
-    const { buffer, pages, warnings } = await renderWordCv(data, { now: NOW });
+    const { buffer, pages, warnings } = await renderWordCv(data, { now: NOW, template: WORD_TEMPLATE });
     expect(pages).toBe(4);
     expect(warnings).toEqual([]);
     const text = await allText(buffer);
@@ -83,7 +83,7 @@ describe("word export", () => {
 
   it("shows only selected assignments, newest first", async () => {
     const data = await cvFor(db, 0);
-    const { buffer } = await renderWordCv({ ...data, assignments: data.assignments.slice(0, 1) }, { now: NOW });
+    const { buffer } = await renderWordCv({ ...data, assignments: data.assignments.slice(0, 1) }, { now: NOW, template: WORD_TEMPLATE });
     const shapes = await extractWordText(buffer);
     expect(shapes.filter((s) => s.texts.length === 3 && s.texts[1].includes(" @ "))).toHaveLength(1 + data.education.length);
   });
@@ -91,18 +91,18 @@ describe("word export", () => {
   it("warns when software skills do not fit", async () => {
     const data = await cvFor(db, 0);
     data.software = Array.from({ length: MAX_SOFTWARE + 2 }, (_, i) => `Tool ${i}`);
-    expect((await renderWordCv(data, { now: NOW })).warnings).toEqual(["2 software skills niet getoond"]);
+    expect((await renderWordCv(data, { now: NOW, template: WORD_TEMPLATE })).warnings).toEqual(["2 software skills niet getoond"]);
   });
 
   it("replaces or removes the photo", async () => {
-    const withPhoto = await Package.load((await renderWordCv(await cvFor(db, 0, undefined, true), { now: NOW })).buffer);
+    const withPhoto = await Package.load((await renderWordCv(await cvFor(db, 0, undefined, true), { now: NOW, template: WORD_TEMPLATE })).buffer);
     expect(withPhoto.has("word/media/cv-photo.png")).toBe(true);
-    const without = await (await Package.load((await renderWordCv(await cvFor(db, 0), { now: NOW })).buffer)).xml("word/document.xml");
+    const without = await (await Package.load((await renderWordCv(await cvFor(db, 0), { now: NOW, template: WORD_TEMPLATE })).buffer)).xml("word/document.xml");
     expect(elements(without, "http://schemas.openxmlformats.org/drawingml/2006/picture", "pic")).toHaveLength(0);
   });
 
   it("is a regular document, not a template", async () => {
-    const pkg = await Package.load((await renderWordCv(await cvFor(db, 0), { now: NOW })).buffer);
+    const pkg = await Package.load((await renderWordCv(await cvFor(db, 0), { now: NOW, template: WORD_TEMPLATE })).buffer);
     const ct = await pkg.text("[Content_Types].xml");
     expect(ct).toContain("wordprocessingml.document.main+xml");
     expect(ct).not.toContain("template.main+xml");

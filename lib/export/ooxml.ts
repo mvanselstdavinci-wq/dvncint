@@ -1,4 +1,3 @@
-import { deflateSync } from "node:zlib";
 import { DOMParser, XMLSerializer, type Document, type Element } from "@xmldom/xmldom";
 import JSZip from "jszip";
 
@@ -26,7 +25,7 @@ export const REL_TYPES = {
 export class Package {
   private constructor(readonly zip: JSZip) {}
 
-  static async load(data: Buffer | Uint8Array | ArrayBuffer) {
+  static async load(data: Uint8Array | ArrayBuffer) {
     return new Package(await JSZip.loadAsync(data));
   }
 
@@ -65,9 +64,9 @@ export class Package {
   }
 
   /** Writes the package without directory entries (Office packages only contain parts). */
-  async write(): Promise<Buffer> {
+  async write(): Promise<Uint8Array> {
     for (const [name, file] of Object.entries(this.zip.files)) if (file.dir) delete this.zip.files[name];
-    return this.zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" });
+    return this.zip.generateAsync({ type: "uint8array", compression: "DEFLATE" });
   }
 
   /** Removes media files that no remaining relationship points to. */
@@ -136,52 +135,17 @@ export async function readRels(pkg: Package, partPath: string) {
   }));
 }
 
-/** Solid grayscale PNG of the given size, used as a neutral placeholder image. */
-export function solidPng(width: number, height: number, gray = 0xd9): Uint8Array {
-  const row = Buffer.alloc(width + 1, gray);
-  row[0] = 0; // filter type none
-  const raw = Buffer.concat(Array.from({ length: height }, () => row));
-  const crcTable = Array.from({ length: 256 }, (_, n) => {
-    let c = n;
-    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-    return c >>> 0;
-  });
-  const crc = (buf: Buffer) => {
-    let c = 0xffffffff;
-    for (const b of buf) c = crcTable[(c ^ b) & 0xff] ^ (c >>> 8);
-    return (c ^ 0xffffffff) >>> 0;
-  };
-  const chunk = (type: string, data: Buffer) => {
-    const len = Buffer.alloc(4);
-    len.writeUInt32BE(data.length);
-    const body = Buffer.concat([Buffer.from(type, "ascii"), data]);
-    const c = Buffer.alloc(4);
-    c.writeUInt32BE(crc(body));
-    return Buffer.concat([len, body, c]);
-  };
-  const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(width, 0);
-  ihdr.writeUInt32BE(height, 4);
-  ihdr[8] = 8; // bit depth
-  ihdr[9] = 0; // grayscale
-  return Buffer.concat([
-    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
-    chunk("IHDR", ihdr),
-    chunk("IDAT", deflateSync(raw)),
-    chunk("IEND", Buffer.alloc(0)),
-  ]);
-}
-
 /** Reads width/height from a JPEG or PNG header. */
 export function imageSize(data: Uint8Array): { width: number; height: number; type: "png" | "jpeg" } {
-  const buf = Buffer.from(data);
-  if (buf.readUInt32BE(0) === 0x89504e47) return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), type: "png" };
+  // DataView instead of Buffer, so this also runs in the browser (demo build).
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  if (view.getUint32(0) === 0x89504e47) return { width: view.getUint32(16), height: view.getUint32(20), type: "png" };
   let offset = 2;
-  while (offset < buf.length) {
-    const marker = buf.readUInt16BE(offset);
-    const length = buf.readUInt16BE(offset + 2);
+  while (offset + 4 <= data.length) {
+    const marker = view.getUint16(offset);
+    const length = view.getUint16(offset + 2);
     if (marker >= 0xffc0 && marker <= 0xffcf && ![0xffc4, 0xffc8, 0xffcc].includes(marker)) {
-      return { height: buf.readUInt16BE(offset + 5), width: buf.readUInt16BE(offset + 7), type: "jpeg" };
+      return { height: view.getUint16(offset + 5), width: view.getUint16(offset + 7), type: "jpeg" };
     }
     offset += 2 + length;
   }

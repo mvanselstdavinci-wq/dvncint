@@ -1,11 +1,9 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { formatMonth } from "@/lib/format";
-import { PHOTO_DIR, PHOTO_FILE_PATTERN } from "@/lib/photos";
 import type { Profile } from "@/lib/profile";
 import { taxonomy } from "@/db/taxonomy";
 
 // Selects and formats what goes on a CV. Only data from the database; nothing is added.
+// No Node APIs here: the demo build runs this in the browser.
 
 export type CvOptions = {
   /** Birth date, city, phone (and email in Word) only when true. */
@@ -93,19 +91,6 @@ export function buildCvData(profile: Profile, options: CvOptions, photo: CvPhoto
         return s.specializations.length ? `${name} (${s.specializations.join(", ")})` : name;
       }),
   };
-}
-
-/** Loads the uploaded photo of an employee, if any. */
-export async function loadPhoto(photoPath: string | null): Promise<CvPhoto | null> {
-  const file = photoPath?.replace(/^\/foto\//, "");
-  // Older WebP uploads are skipped: not reliably supported in Word and PowerPoint.
-  if (!file || !PHOTO_FILE_PATTERN.test(file) || file.endsWith(".webp")) return null;
-  try {
-    const data = await readFile(path.join(PHOTO_DIR, file));
-    return { data, extension: file.split(".").pop() as CvPhoto["extension"] };
-  } catch {
-    return null;
-  }
 }
 
 export function exportFileName(name: string, extension: string) {

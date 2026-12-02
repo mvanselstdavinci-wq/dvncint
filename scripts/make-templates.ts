@@ -11,8 +11,8 @@ import {
   relsPath,
   remove,
   resolveTarget,
-  solidPng,
 } from "../lib/export/ooxml";
+import { solidPng } from "../lib/export/png";
 import { DECK_LAYOUT, WORD_TEMPLATE_PATH, DECK_TEMPLATE_PATH } from "../lib/export/templates";
 
 // Builds the committed templates from the original files in the project root (kept out of git).

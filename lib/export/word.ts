@@ -1,8 +1,6 @@
-import { readFile } from "node:fs/promises";
 import type { Document, Element } from "@xmldom/xmldom";
 import type { CvData } from "./cv-data";
 import { NS, Package, children, elements, firstChild, imageSize, relsPath, remove } from "./ooxml";
-import { WORD_TEMPLATE_PATH } from "./templates";
 
 // Fills templates/cv.dotx (Davinci template CV 1.0) with CV data. The template's text boxes and
 // layout are left as they are; only placeholder text is replaced and unused blocks are removed.
@@ -249,10 +247,11 @@ async function setCoreProps(pkg: Package, title: string, now: Date) {
 
 // ---------------------------------------------------------------------------
 
-export type WordResult = { buffer: Buffer; warnings: string[]; pages: number };
+export type WordResult = { buffer: Uint8Array; warnings: string[]; pages: number };
 
-export async function renderWordCv(data: CvData, options: { now?: Date } = {}): Promise<WordResult> {
-  const pkg = await Package.load(await readFile(WORD_TEMPLATE_PATH));
+/** `template` is the bytes of templates/cv.dotx (readWordTemplate() in Node), so this also runs in the browser. */
+export async function renderWordCv(data: CvData, options: { now?: Date; template: Uint8Array }): Promise<WordResult> {
+  const pkg = await Package.load(options.template);
   const doc = await pkg.xml("word/document.xml");
   const warnings: string[] = [];
 
@@ -330,7 +329,7 @@ export async function renderWordCv(data: CvData, options: { now?: Date } = {}): 
 }
 
 /** Plain text per text box, for tests and checks. */
-export async function extractWordText(buffer: Buffer) {
+export async function extractWordText(buffer: Uint8Array) {
   const pkg = await Package.load(buffer);
   const doc = await pkg.xml("word/document.xml");
   return collectShapes(doc).map((s) => ({ page: s.page, texts: s.texts }));

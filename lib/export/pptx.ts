@@ -180,7 +180,7 @@ async function setCoreProps(pkg: Package, title: string, now: Date) {
 
 // ---------------------------------------------------------------------------
 
-export type DeckResult = { buffer: Buffer; warnings: string[]; slides: number };
+export type DeckResult = { buffer: Uint8Array; warnings: string[]; slides: number };
 
 /**
  * One CV slide per profile. With `withIntro`, the deck keeps the template's intro slides before
@@ -273,7 +273,7 @@ export async function renderDeck(profiles: CvData[], options: { withIntro: boole
 }
 
 /** Text per slide (placeholder idx -> lines), for tests and checks. */
-export async function extractDeckText(buffer: Buffer) {
+export async function extractDeckText(buffer: Uint8Array) {
   const pkg = await Package.load(buffer);
   const { slides } = await listSlides(pkg);
   return Promise.all(

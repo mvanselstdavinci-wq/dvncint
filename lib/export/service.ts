@@ -1,9 +1,13 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import * as schema from "@/db/schema";
+import { PHOTO_DIR, PHOTO_FILE_PATTERN } from "@/lib/photos";
 import { getProfile } from "@/lib/profile";
-import { buildCvData, exportFileName, loadPhoto, type CvData } from "./cv-data";
+import { buildCvData, exportFileName, type CvData, type CvPhoto } from "./cv-data";
 import { renderDeck } from "./pptx";
+import { readWordTemplate } from "./templates";
 import { renderWordCv } from "./word";
 
 // Shared by the export routes: parse options, render, log to cv_export.
@@ -32,12 +36,25 @@ export function queryToObject(params: URLSearchParams) {
   return out;
 }
 
-export type ExportFile = { buffer: Buffer; fileName: string; contentType: string; warnings: string[] };
+export type ExportFile = { buffer: Uint8Array; fileName: string; contentType: string; warnings: string[] };
 
 const CONTENT_TYPES = {
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
 };
+
+/** Loads the uploaded photo of an employee, if any. */
+export async function loadPhoto(photoPath: string | null): Promise<CvPhoto | null> {
+  const file = photoPath?.replace(/^\/foto\//, "");
+  // Older WebP uploads are skipped: not reliably supported in Word and PowerPoint.
+  if (!file || !PHOTO_FILE_PATTERN.test(file) || file.endsWith(".webp")) return null;
+  try {
+    const data = await readFile(path.join(PHOTO_DIR, file));
+    return { data, extension: file.split(".").pop() as CvPhoto["extension"] };
+  } catch {
+    return null;
+  }
+}
 
 async function loadCvData(db: Db, employeeId: string, personalData: boolean, assignmentIds?: string[]): Promise<CvData | null> {
   const profile = await getProfile(db, employeeId);
@@ -49,7 +66,7 @@ export async function exportCv(db: Db, employeeId: string, query: z.output<typeo
   const data = await loadCvData(db, employeeId, query.persoonsgegevens, query.inzet);
   if (!data) return null;
   const result =
-    query.formaat === "docx" ? await renderWordCv(data) : await renderDeck([data], { withIntro: false });
+    query.formaat === "docx" ? await renderWordCv(data, { template: await readWordTemplate() }) : await renderDeck([data], { withIntro: false });
   await db.insert(schema.cvExport).values({
     employeeId,
     format: query.formaat,

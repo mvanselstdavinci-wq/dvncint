@@ -52,6 +52,16 @@ cp .env.example .env   # en haal het # weg voor DATABASE_URL
 npm run setup
 ```
 
+## Demo als één HTML-bestand
+
+Voor een snelle demo zonder server of database:
+
+```bash
+npm run demo:build   # schrijft dist/competentiedatabase-demo.html (ongeveer 1,5 MB)
+```
+
+Het bestand werkt los, ook als je het dubbelklikt. Je kunt profielen bekijken, zoeken met dezelfde filters, en een Word-CV downloaden. Wijzigen kan niet. PowerPoint zit er niet in, omdat de deck-template te groot is. De gegevens komen altijd uit de fictieve seed, nooit uit je lokale database. Na een wijziging in de app bouw je het bestand opnieuw en upload je het nieuwe bestand.
+
 ## Stack
 
 Next.js (App Router), TypeScript, Tailwind + shadcn/ui, Drizzle ORM op Postgres/PGlite, Vitest. Exports vullen de Davinci-templates in `templates/` (JSZip + xmldom).
@@ -62,6 +72,7 @@ Next.js (App Router), TypeScript, Tailwind + shadcn/ui, Drizzle ORM op Postgres/
 data/taxonomie.json   taxonomie (leidend voor competenties, vaardigheden en domeinen)
 db/                   schema, migraties, seed en reset
 app/                  pagina's: profielen, zoeken; app/export: downloads
+demo/                 alleen-lezen demo (één HTML-bestand, scripts/build-demo.ts)
 lib/export/           Word- en PowerPoint-export
 templates/            opgeschoonde CV-templates (zonder echte data)
 tests/                Vitest-tests

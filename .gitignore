@@ -15,3 +15,6 @@ AGENTS.md
 
 # Internal documents, not part of the codebase
 /Voorstel competentiedatabase Davinci.docx
+
+# Generated demo (npm run demo:build)
+/dist/

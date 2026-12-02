@@ -62,6 +62,8 @@ npm run demo:build   # schrijft dist/competentiedatabase-demo.html (ongeveer 1,5
 
 Het bestand werkt los, ook als je het dubbelklikt. Je kunt profielen bekijken, zoeken met dezelfde filters, en een Word-CV downloaden. Wijzigen kan niet. PowerPoint zit er niet in, omdat de deck-template te groot is. De gegevens komen altijd uit de fictieve seed, nooit uit je lokale database. Na een wijziging in de app bouw je het bestand opnieuw en upload je het nieuwe bestand.
 
+Op Netlify gaat dit vanzelf: koppel de GitHub-repo aan een Netlify-site, en `netlify.toml` zorgt dat elke push naar `main` de demo opnieuw bouwt en publiceert.
+
 ## Stack
 
 Next.js (App Router), TypeScript, Tailwind + shadcn/ui, Drizzle ORM op Postgres/PGlite, Vitest. Exports vullen de Davinci-templates in `templates/` (JSZip + xmldom).

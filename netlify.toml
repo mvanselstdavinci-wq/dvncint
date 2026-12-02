@@ -1,0 +1,10 @@
+# Netlify builds the read-only demo (one HTML file with fictitious data); see README "Demo als één HTML-bestand".
+[build]
+  command = "npm run demo:build"
+  publish = "dist"
+
+# The site root serves the demo file.
+[[redirects]]
+  from = "/"
+  to = "/competentiedatabase-demo.html"
+  status = 200

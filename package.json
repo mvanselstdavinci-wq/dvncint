@@ -2,6 +2,7 @@
   "name": "davinci-competentiedatabase",
   "description": "Interne competentiedatabase (sandbox)",
   "scripts": {
+    "setup": "npm run db:reset",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -44,5 +45,8 @@
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
-  "private": true
+  "private": true,
+  "engines": {
+    "node": ">=20.9"
+  }
 }

@@ -1,0 +1,14 @@
+# Never commit real CVs, LinkedIn exports, generated profiles or photos.
+# Only the fictitious files in testbestanden/ are tracked.
+*.pdf
+*.docx
+*.dotx
+*.doc
+*.json
+*.png
+*.jpg
+*.jpeg
+.venv/
+__pycache__/
+!testbestanden/*.pdf
+!testbestanden/*.docx
